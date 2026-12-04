@@ -61,10 +61,6 @@ export const navItems: NavItem[] = [
       { label: "Provider Application", href: "/volunteer/provider-apply" },
     ],
   },
-  {
-    label: "Resources",
-    href: "/resources",
-    children: [{ label: "Resource Booklets", href: "/resources" }],
-  },
+  { label: "Resources", href: "/resources" },
   { label: "Appointments", href: "/appointments" },
 ];
