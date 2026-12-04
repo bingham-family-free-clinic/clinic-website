@@ -51,14 +51,6 @@ export const navItems: NavItem[] = [
   },
   { label: "Classes", href: "/classes" },
   {
-    label: "Donate",
-    href: "/donate",
-    children: [
-      { label: "Donate", href: "/donate" },
-      { label: "Wire Transfer", href: "/donate/wire-transfer" },
-    ],
-  },
-  {
     label: "Volunteer",
     href: "/volunteer",
     children: [

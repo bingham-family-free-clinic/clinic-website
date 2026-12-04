@@ -38,7 +38,6 @@ const currentPath = Astro.url.pathname;
                 <details class="mobile-menu__group" data-nav-dropdown>
                   <summary class="nav-link mobile-menu__summary" aria-current={isActive ? "page" : undefined}>
                     {item.label}
-                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
                   </summary>
                   <ul class="mobile-menu__submenu">
                     {item.children.map((child) => (
@@ -120,27 +119,12 @@ const currentPath = Astro.url.pathname;
   }
 
   .mobile-menu__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     list-style: none;
     cursor: pointer;
   }
 
   .mobile-menu__summary::-webkit-details-marker {
     display: none;
-  }
-
-  .mobile-menu__summary svg {
-    width: 0.75rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    transition: transform var(--transition-fast);
-  }
-
-  .mobile-menu__group[open] .mobile-menu__summary svg {
-    transform: rotate(180deg);
   }
 
   .mobile-menu__submenu {

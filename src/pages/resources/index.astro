@@ -29,10 +29,8 @@ import { resourceBooklets } from "../../data/resources";
     <div class="resource-grid">
       {resourceBooklets.map((booklet) => (
         <article class="resource-card">
-          <span class="resource-card__language">{booklet.language}</span>
           <h2 class="resource-card__title">{booklet.title}</h2>
           <p class="resource-card__description">{booklet.description}</p>
-          <p class="resource-card__format">{booklet.format}</p>
           <a class="button button--primary resource-card__link" href={booklet.href}>
             {booklet.action}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -71,16 +69,6 @@ import { resourceBooklets } from "../../data/resources";
     box-shadow: var(--shadow-sm);
   }
 
-  .resource-card__language {
-    display: inline-flex;
-    padding: var(--space-3xs) var(--space-2xs);
-    color: var(--color-primary-dark);
-    background: var(--color-secondary-light);
-    border-radius: var(--radius-full);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
-  }
-
   .resource-card__title {
     margin-top: var(--space-sm);
     color: var(--color-primary-dark);
@@ -90,12 +78,6 @@ import { resourceBooklets } from "../../data/resources";
   .resource-card__description {
     margin-top: var(--space-xs);
     color: var(--color-text-muted);
-  }
-
-  .resource-card__format {
-    margin-top: var(--space-sm);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-small);
   }
 
   .resource-card__link {
