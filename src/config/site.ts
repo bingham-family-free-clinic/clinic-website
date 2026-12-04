@@ -50,6 +50,7 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Classes", href: "/classes" },
+  { label: "Donate", href: "/donate" },
   {
     label: "Volunteer",
     href: "/volunteer",
