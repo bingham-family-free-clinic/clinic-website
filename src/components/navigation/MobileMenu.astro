@@ -13,6 +13,7 @@ interface Props {
 }
 
 const { navItems = [] } = Astro.props;
+const currentPath = Astro.url.pathname;
 ---
 
 <div class="mobile-menu">
@@ -29,13 +30,30 @@ const { navItems = [] } = Astro.props;
   <div id="mobile-menu-panel" class="mobile-menu__panel" hidden>
     <ul class="mobile-menu__list">
       {
-        navItems.map((item) => (
-          <li>
-            <a class="nav-link" href={item.href}>
-              {item.label}
-            </a>
-          </li>
-        ))
+        navItems.map((item) => {
+          const isActive = currentPath === item.href || currentPath.startsWith(`${item.href}/`);
+          return (
+            <li class:list={["mobile-menu__item", item.children && "mobile-menu__item--dropdown"]}>
+              {item.children ? (
+                <details class="mobile-menu__group" data-nav-dropdown>
+                  <summary class="nav-link mobile-menu__summary" aria-current={isActive ? "page" : undefined}>
+                    {item.label}
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+                  </summary>
+                  <ul class="mobile-menu__submenu">
+                    {item.children.map((child) => (
+                      <li><a class="nav-link" href={child.href} aria-current={currentPath === child.href ? "page" : undefined}>{child.label}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <a class="nav-link" href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+                  {item.label}
+                </a>
+              )}
+            </li>
+          );
+        })
       }
     </ul>
   </div>
@@ -46,7 +64,7 @@ const { navItems = [] } = Astro.props;
     display: none;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     .mobile-menu {
       display: block;
     }
@@ -99,6 +117,37 @@ const { navItems = [] } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+  }
+
+  .mobile-menu__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-menu__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu__summary svg {
+    width: 0.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transition: transform var(--transition-fast);
+  }
+
+  .mobile-menu__group[open] .mobile-menu__summary svg {
+    transform: rotate(180deg);
+  }
+
+  .mobile-menu__submenu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md);
   }
 </style>
 

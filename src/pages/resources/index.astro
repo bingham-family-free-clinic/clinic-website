@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import PageBanner from "../../components/sections/PageBanner.astro";
+import Section from "../../components/ui/Section.astro";
+
+import { siteName, flat_logo, navItems } from "../../config/site";
+import { resourceBooklets } from "../../data/resources";
+---
+
+<BaseLayout
+  title="Community Resource Booklets"
+  description="Download Bingham Family Clinic’s 2027 community resource booklets in English and Spanish."
+  siteName={siteName}
+>
+  <Header navItems={navItems} slot="header">
+    <a slot="logo" href="/" aria-label={`${siteName} home`}>
+      <img src={flat_logo.src} alt={flat_logo.alt} class="site-logo" />
+    </a>
+  </Header>
+
+  <PageBanner
+    heading="Community Resource Booklets"
+    subheading="Explore local services and support in English or Spanish."
+  />
+
+  <Section background="muted">
+    <div class="resource-grid">
+      {resourceBooklets.map((booklet) => (
+        <article class="resource-card">
+          <span class="resource-card__language">{booklet.language}</span>
+          <h2 class="resource-card__title">{booklet.title}</h2>
+          <p class="resource-card__description">{booklet.description}</p>
+          <p class="resource-card__format">{booklet.format}</p>
+          <a class="button button--primary resource-card__link" href={booklet.href}>
+            {booklet.action}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
+            </svg>
+          </a>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Footer navItems={navItems} slot="footer" />
+</BaseLayout>
+
+<style>
+  .site-logo {
+    height: 5rem;
+    width: auto;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 18rem;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .resource-card__language {
+    display: inline-flex;
+    padding: var(--space-3xs) var(--space-2xs);
+    color: var(--color-primary-dark);
+    background: var(--color-secondary-light);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .resource-card__title {
+    margin-top: var(--space-sm);
+    color: var(--color-primary-dark);
+    font-size: var(--font-size-h3);
+  }
+
+  .resource-card__description {
+    margin-top: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  .resource-card__format {
+    margin-top: var(--space-sm);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+  }
+
+  .resource-card__link {
+    gap: var(--space-xs);
+    margin-top: auto;
+    padding-top: var(--space-sm);
+  }
+
+  .resource-card__link svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  @media (max-width: 768px) {
+    .resource-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .resource-card {
+      min-height: 16rem;
+    }
+  }
+</style>
