@@ -33,9 +33,6 @@ import { resourceBooklets } from "../../data/resources";
           <p class="resource-card__description">{booklet.description}</p>
           <a class="button button--primary resource-card__link" href={booklet.href}>
             {booklet.action}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
-            </svg>
           </a>
         </article>
       ))}
@@ -81,14 +78,8 @@ import { resourceBooklets } from "../../data/resources";
   }
 
   .resource-card__link {
-    gap: var(--space-xs);
     margin-top: auto;
     padding-top: var(--space-sm);
-  }
-
-  .resource-card__link svg {
-    width: 1.2rem;
-    height: 1.2rem;
   }
 
   @media (max-width: 768px) {
