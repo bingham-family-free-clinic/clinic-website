@@ -39,9 +39,28 @@ export const defaultOgImage = {
  * All entries point at live routes — keep it that way when adding pages.
  */
 export const navItems: NavItem[] = [
-  { label: "About", href: "/about" },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: "About the Clinic", href: "/about" },
+      { label: "Leadership Team", href: "/about/leadership" },
+      { label: "Board of Directors", href: "/about/board" },
+      { label: "Key Contributors", href: "/about/key-contributors" },
+    ],
+  },
   { label: "Classes", href: "/classes" },
   { label: "Donate", href: "/donate" },
-  { label: "Volunteer", href: "/volunteer" },
+  {
+    label: "Volunteer",
+    href: "/volunteer",
+    children: [
+      { label: "Volunteer", href: "/volunteer" },
+      { label: "Volunteer Roles", href: "/volunteer/roles" },
+      { label: "Apply to Volunteer", href: "/volunteer/apply" },
+      { label: "Provider Application", href: "/volunteer/provider-apply" },
+    ],
+  },
+  { label: "Resources", href: "/resources" },
   { label: "Appointments", href: "/appointments" },
 ];
