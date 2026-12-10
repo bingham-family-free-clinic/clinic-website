@@ -34,7 +34,7 @@ import { slugifyName } from "../../lib/slug";
 
 interface Member {
   name: string;
-  title: string;
+  title?: string;
   /** Path under /images, e.g. "/images/bio1.webp". */
   image: string;
   bio: string;
@@ -53,43 +53,74 @@ interface Props {
 const { member, bioLabel } = Astro.props;
 const slug = slugifyName(member.name);
 const paragraphs = member.bio.split("\n").filter(Boolean);
+const hasExpandableContent = Boolean(member.roleExplanation || paragraphs.length);
 ---
 
 <article class="board-card-wrap" id={slug} itemscope itemtype="https://schema.org/Person">
   <meta itemprop="name" content={member.name} />
-  <meta itemprop="jobTitle" content={member.title} />
-  <details class="board-card" id={`bio-${slug}`}>
-    <summary class="board-card__summary">
-      <span class="board-card__photo-wrap">
-        <img src={member.image} alt={`${member.name} — ${member.title}`} class="board-card__photo" itemprop="image" loading="lazy" />
-      </span>
-      <h2 class="board-card__name" itemprop="name">{member.name}</h2>
-      <p class="board-card__title" itemprop="jobTitle">{member.title}</p>
-      {member.statusNote && <p class="board-card__status-note">{member.statusNote}</p>}
-      <span class="board-card__toggle" aria-hidden="true" data-nosnippet>
-        <svg class="board-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </span>
-    </summary>
+  {member.title && <meta itemprop="jobTitle" content={member.title} />}
+  {hasExpandableContent ? (
+    <details class="board-card" id={`bio-${slug}`}>
+      <summary class="board-card__summary">
+        <span class="board-card__photo-wrap">
+          {member.image ? (
+            <img src={member.image} alt={member.title ? `${member.name} — ${member.title}` : member.name} class="board-card__photo" itemprop="image" loading="lazy" />
+          ) : (
+            <span class="board-card__photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c.7-3.5 3.2-5.5 7-5.5s6.3 2 7 5.5" />
+              </svg>
+            </span>
+          )}
+        </span>
+        <h2 class="board-card__name" itemprop="name">{member.name}</h2>
+        {member.title && <p class="board-card__title" itemprop="jobTitle">{member.title}</p>}
+        {member.statusNote && <p class="board-card__status-note">{member.statusNote}</p>}
+        <span class="board-card__toggle" aria-hidden="true" data-nosnippet>
+          <svg class="board-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </summary>
 
-    <div class="board-card__bio" itemprop="description">
-      {member.roleExplanation && (
-        <div class="board-card__role">
-          <p class="board-card__role-label">How this role supports our mission</p>
-          <p class="board-card__role-text">{member.roleExplanation}</p>
-        </div>
-      )}
-      {bioLabel && paragraphs.length > 0 ? (
-        <div class="board-card__why">
-          <p class="board-card__why-label">{bioLabel}</p>
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-      ) : (
-        paragraphs.map((paragraph) => <p>{paragraph}</p>)
-      )}
+      <div class="board-card__bio" itemprop="description">
+        {member.roleExplanation && (
+          <div class="board-card__role">
+            <p class="board-card__role-label">How this role supports our mission</p>
+            <p class="board-card__role-text">{member.roleExplanation}</p>
+          </div>
+        )}
+        {bioLabel && paragraphs.length > 0 ? (
+          <div class="board-card__why">
+            <p class="board-card__why-label">{bioLabel}</p>
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        ) : (
+          paragraphs.map((paragraph) => <p>{paragraph}</p>)
+        )}
+      </div>
+    </details>
+  ) : (
+    <div class="board-card board-card--static">
+      <div class="board-card__summary">
+        <span class="board-card__photo-wrap">
+          {member.image ? (
+            <img src={member.image} alt={member.name} class="board-card__photo" itemprop="image" loading="lazy" />
+          ) : (
+            <span class="board-card__photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 20c.7-3.5 3.2-5.5 7-5.5s6.3 2 7 5.5" />
+              </svg>
+            </span>
+          )}
+        </span>
+        <h2 class="board-card__name" itemprop="name">{member.name}</h2>
+        {member.statusNote && <p class="board-card__status-note">{member.statusNote}</p>}
+      </div>
     </div>
-  </details>
+  )}
 </article>
 
 <style>
@@ -118,6 +149,10 @@ const paragraphs = member.bio.split("\n").filter(Boolean);
     padding: var(--space-lg) var(--space-md) var(--space-md);
   }
 
+  .board-card--static .board-card__summary {
+    cursor: default;
+  }
+
   .board-card__summary::-webkit-details-marker {
     display: none;
   }
@@ -141,6 +176,20 @@ const paragraphs = member.bio.split("\n").filter(Boolean);
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .board-card__photo-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .board-card__photo-placeholder svg {
+    width: 45%;
+    height: 45%;
   }
 
   .board-card__name {

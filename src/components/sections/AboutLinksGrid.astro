@@ -3,10 +3,8 @@ import Section from "../ui/Section.astro";
 
 /**
  * AboutLinksGrid
- * Condensed replacement for three stacked BoardTeaser banners: shows
- * the links to the Board, Leadership, and Key Contributors pages as
- * side-by-side cards in a single section, rather than one full-width
- * banner per page.
+ * Links to the Board, Leadership, and Key Contributors pages as
+ * separate full-width horizontal banners.
  */
 
 interface LinkItem {
@@ -25,10 +23,13 @@ const { items } = Astro.props;
 
 <Section background="muted">
   <div class="about-links">
-    {items.map((item) => (
+    {items.map((item, index) => (
       <a class="about-links__card" href={item.ctaHref}>
-        <h3 class="about-links__heading">{item.heading}</h3>
-        <p class="about-links__subheading">{item.subheading}</p>
+        <span class="about-links__number" aria-hidden="true">0{index + 1}</span>
+        <span class="about-links__content">
+          <h3 class="about-links__heading">{item.heading}</h3>
+          <p class="about-links__subheading">{item.subheading}</p>
+        </span>
         <span class="about-links__cta">
           {item.ctaText}
           <svg class="about-links__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -42,31 +43,29 @@ const { items } = Astro.props;
 
 <style>
   .about-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-lg);
-  }
-
-  /* 768px (md): shared stacking breakpoint used throughout the project */
-  @media (max-width: 768px) {
-    .about-links {
-      grid-template-columns: 1fr;
-    }
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
   }
 
   .about-links__card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background-color: var(--color-surface);
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-lg);
+    min-height: 8rem;
+    overflow: hidden;
+    background: linear-gradient(105deg, var(--color-surface) 0%, var(--color-surface) 72%, var(--color-surface-muted) 100%);
     border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-primary);
     border-radius: var(--radius-lg);
-    padding: var(--space-lg);
+    padding: var(--space-lg) var(--space-xl);
     text-decoration: none;
     color: inherit;
     box-shadow: var(--shadow-sm);
     transition: box-shadow var(--transition-base), transform var(--transition-base),
-      border-color var(--transition-base);
+      border-color var(--transition-base), background-color var(--transition-base);
   }
 
   .about-links__card:hover,
@@ -74,11 +73,30 @@ const { items } = Astro.props;
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
     border-color: var(--color-primary-light);
+    background: var(--color-surface);
   }
 
   .about-links__card:focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
+  }
+
+  .about-links__number {
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 1.1rem;
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-links__content {
+    min-width: 0;
   }
 
   .about-links__heading {
@@ -91,28 +109,73 @@ const { items } = Astro.props;
     color: var(--color-text-muted);
     font-size: var(--font-size-small);
     line-height: var(--line-height-body);
-    margin: 0 0 var(--space-md);
-    flex-grow: 1;
+    margin: 0;
   }
 
   .about-links__cta {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2xs);
+    gap: var(--space-sm);
     color: var(--color-primary);
     font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-small);
+    white-space: nowrap;
   }
 
   .about-links__arrow {
-    width: 1rem;
-    height: 1rem;
+    box-sizing: content-box;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: var(--space-sm);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
     transition: transform var(--transition-fast);
   }
 
   .about-links__card:hover .about-links__arrow,
   .about-links__card:focus-visible .about-links__arrow {
     transform: translateX(3px);
+  }
+
+  @media (max-width: 768px) {
+    .about-links__card {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md);
+    }
+
+    .about-links__number {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.85rem;
+      font-size: var(--font-size-h4);
+    }
+
+    .about-links__cta {
+      font-size: 0;
+    }
+
+    .about-links__arrow {
+      font-size: initial;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-links__card {
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+    }
+
+    .about-links__number {
+      width: 2.35rem;
+      height: 2.35rem;
+      font-size: var(--font-size-small);
+    }
+
+    .about-links__heading {
+      font-size: var(--font-size-h4);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

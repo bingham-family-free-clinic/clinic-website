@@ -80,9 +80,16 @@ export const members: TeamMember[] = [
   {
     name: "Loretta Stacey",
     title: "Volunteer Appreciation Team Member",
-    image: "/images/stacey.webp",
+    image: "/images/loretta_stacey.png",
     bio: "",
     roleExplanation: "Aids in appreciation efforts for volunteers.",
     // isAlumni: true,
+  },
+  {
+    name: "Abigail Dodge",
+    title: "Public Outreach",
+    image: "",
+    bio: "",
+    isAlumni: true,
   },
 ];

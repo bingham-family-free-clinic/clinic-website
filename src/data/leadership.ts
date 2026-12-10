@@ -27,7 +27,7 @@
 
 export interface TeamMember {
   name: string;
-  title: string;
+  title?: string;
   /** Path under /images, e.g. "/images/bio1.webp". */
   image: string;
   bio: string;
@@ -57,12 +57,11 @@ export const members: TeamMember[] = [
     image: "/images/sherilee.webp",
     bio: "WHY: I am passionate about people and volunteering. The Bingham Family Clinic provides me with the privilege of serving others in a way that connects with my soul. I believe strong families are the foundation of strong communities.",
     roleExplanation: "Leads the free clinic's strategy, operations, and growth to ensure sustainable, high-quality patient care.",
-    // isAlumni: true,
   },
   {
     name: "Darrell Stacey, MD",
     title: "Medical Director",
-    image: "/images/stacey.webp",
+    image: "/images/darrell_stacey.png",
     bio: "WHY: Feeling like he’s greatly blessed in his life, Doctor Stacey is overjoyed to be able to give back and try to bless the lives of other people by serving at the Bingham Family Clinic. Loretta is the first to say that having this opportunity to serve has added meaning and joy to his life.",
     roleExplanation: "Oversees the clinic's medical operations, ensuring safe, high-quality patient care and supporting providers in clinical decision-making.",
     // isAlumni: true,
@@ -139,5 +138,17 @@ export const members: TeamMember[] = [
     bio: "WHY: I love healthcare and serving people in our community who need it most. At the Bingham Family Clinic, I get to work alongside dedicated leaders and volunteers aligned under a meaningful mission. I hope to solve the behind-the-scenes challenges that can get in the way of care, so our physicians and volunteers can focus on serving patients. It’s rewarding to use and learn skills to help the clinic provide valuable care.",
     roleExplanation: "Oversaw the clinic's technology, information systems, data, and other operational support functions to improve efficiency and organizational effectiveness.",
     // isAlumni: true,
+  },
+  {
+    name: "Bonnie Jensen",
+    image: "/images/bonnie.webp",
+    title: "",
+    bio: "",
+  },
+  {
+    name: "Michael Bingham",
+    image: "/images/michael.webp",
+    title: "",
+    bio: "",
   },
 ];

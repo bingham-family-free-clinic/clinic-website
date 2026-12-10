@@ -29,14 +29,13 @@ const peopleJsonLd = {
     item: {
       "@type": "Person",
       name: member.name,
-      jobTitle: member.title,
       image: `${siteOrigin}${member.image}`,
       url: `${siteOrigin}/about/leadership#${slugifyName(member.name)}`,
-      description:
-        member.roleExplanation ??
-        member.bio.split("\n").filter(Boolean)[0] ??
-        "",
       worksFor: { "@type": "Organization", name: siteName, url: siteOrigin },
+        ...(member.title ? { jobTitle: member.title } : {}),
+        ...((member.roleExplanation || member.bio.trim())
+          ? { description: member.roleExplanation ?? member.bio.split("\n").filter(Boolean)[0] }
+          : {}),
     },
   })),
 };
