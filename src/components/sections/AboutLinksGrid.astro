@@ -23,9 +23,8 @@ const { items } = Astro.props;
 
 <Section background="muted">
   <div class="about-links">
-    {items.map((item, index) => (
+    {items.map((item) => (
       <a class="about-links__card" href={item.ctaHref}>
-        <span class="about-links__number" aria-hidden="true">0{index + 1}</span>
         <span class="about-links__content">
           <h3 class="about-links__heading">{item.heading}</h3>
           <p class="about-links__subheading">{item.subheading}</p>
@@ -51,7 +50,7 @@ const { items } = Astro.props;
   .about-links__card {
     position: relative;
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--space-lg);
     min-height: 8rem;
@@ -79,20 +78,6 @@ const { items } = Astro.props;
   .about-links__card:focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
-  }
-
-  .about-links__number {
-    display: grid;
-    width: 3.75rem;
-    height: 3.75rem;
-    place-items: center;
-    border: 1px solid var(--color-border);
-    border-radius: 1.1rem;
-    background: var(--color-surface-muted);
-    color: var(--color-primary);
-    font-size: var(--font-size-h3);
-    font-weight: var(--font-weight-bold);
-    font-variant-numeric: tabular-nums;
   }
 
   .about-links__content {
@@ -140,16 +125,9 @@ const { items } = Astro.props;
 
   @media (max-width: 768px) {
     .about-links__card {
-      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--space-md);
       padding: var(--space-md);
-    }
-
-    .about-links__number {
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 0.85rem;
-      font-size: var(--font-size-h4);
     }
 
     .about-links__cta {
@@ -163,14 +141,8 @@ const { items } = Astro.props;
 
   @media (max-width: 480px) {
     .about-links__card {
-      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--space-sm);
-    }
-
-    .about-links__number {
-      width: 2.35rem;
-      height: 2.35rem;
-      font-size: var(--font-size-small);
     }
 
     .about-links__heading {
