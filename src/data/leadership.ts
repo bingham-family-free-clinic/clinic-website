@@ -99,13 +99,15 @@ export const keyStaff: TeamMember[] = [
     name: "Bruce Woolley, Pharm.D.",
     title: "Pharmacy Director",
     image: "",
-    bio: "I value the opportunity to use my pharmacy experience to help people access the medications and guidance they need. Serving here lets me contribute to a team that treats patients with care and respect.",
+    bio: "",
+    roleExplanation: "Oversees pharmacy operations, medication safety, and dispensing workflows, and coordinates with providers to support appropriate patient care.",
   },
   {
     name: "Dix Densley, DDS",
     title: "Dental Director",
     image: "",
-    bio: "I’m glad to contribute my dental experience in a setting where people can receive care with dignity. Helping patients protect their oral health is a meaningful way to serve our community.",
+    bio: "",
+    roleExplanation: "Oversees the clinic’s dental operations, supports providers in clinical decision-making, and helps ensure safe, high-quality dental care.",
   },
   {
     name: "Kristen Skinner, MLS",
@@ -151,7 +153,7 @@ export const keyStaff: TeamMember[] = [
   },
   {
     name: "Trey Jones, CMI-Spanish",
-    title: "Patient Navigator Trainer",
+    title: "Patient Navigator Coordinator",
     image: "/images/trey_jones.webp",
     bio: "I believe equitable healthcare depends on language access. Through the Patient Navigator Program, I help volunteers bridge language, cultural, and familiarity gaps with professionalism and compassion.",
     roleExplanation: "Trains and supports patient navigator volunteers through onboarding, competency assessments, interviews, and quality standards for ethical, effective interpretation.",
@@ -160,6 +162,7 @@ export const keyStaff: TeamMember[] = [
     name: "Jonathon Gee",
     title: "Quality and Training Coordinator",
     image: "",
-    bio: "I value helping volunteers build the knowledge and confidence to provide consistent, respectful care. Thoughtful training and quality practices help the whole team work well together and give each patient a positive experience.",
+    bio: "",
+    roleExplanation: "Ensures clinical procedures are followed, training is effective, and continuous improvement practices are built into clinic operations.",
   },
 ];
