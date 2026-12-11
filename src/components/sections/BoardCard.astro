@@ -40,6 +40,8 @@ interface Member {
   bio: string;
   /** Short sentence or two on how this role contributes to the mission. Rendered first as the duties summary. */
   roleExplanation?: string;
+  /** Optional per-person override for the bio label; an empty string suppresses the shared label. */
+  bioLabel?: string;
   /** Optional disclosure shown on the closed card (e.g. an alumni who still volunteers). */
   statusNote?: string;
 }
@@ -54,6 +56,7 @@ const { member, bioLabel } = Astro.props;
 const slug = slugifyName(member.name);
 const paragraphs = member.bio.split("\n").filter(Boolean);
 const hasExpandableContent = Boolean(member.roleExplanation || paragraphs.length);
+const resolvedBioLabel = member.bioLabel ?? bioLabel;
 ---
 
 <article class="board-card-wrap" id={slug} itemscope itemtype="https://schema.org/Person">
@@ -91,9 +94,9 @@ const hasExpandableContent = Boolean(member.roleExplanation || paragraphs.length
             <p class="board-card__role-text">{member.roleExplanation}</p>
           </div>
         )}
-        {bioLabel && paragraphs.length > 0 ? (
+        {resolvedBioLabel && paragraphs.length > 0 ? (
           <div class="board-card__why">
-            <p class="board-card__why-label">{bioLabel}</p>
+            <p class="board-card__why-label">{resolvedBioLabel}</p>
             {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           </div>
         ) : (

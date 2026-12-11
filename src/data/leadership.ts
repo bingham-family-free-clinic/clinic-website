@@ -7,6 +7,8 @@ export interface TeamMember {
   image: string;
   /** First-person service statement, when available. */
   bio: string;
+  /** Optional override for the shared profile statement label. */
+  bioLabel?: string;
   /** Brief summary of responsibilities, when available. */
   roleExplanation?: string;
 }
@@ -27,13 +29,15 @@ export const boardMembers: TeamMember[] = [
     name: "Marc Bingham",
     title: "Founder",
     image: "/images/marc.webp",
-    bio: "",
+    bioLabel: "",
+    bio: "Marc Bingham, along with his wife, Deborah Bingham, are the Founders of the Bingham Family Clinic. Marc brings with him a lifetime of entrepreneurial success, community investment, and dedication to improving the lives of families across Utah and beyond.\nMr. Bingham co-founded Blue Diamond Capital in 2007 after selling the majority interest in his previous company, Phone Directories Company (PDC). Blue Diamond Capital manages a diverse portfolio across the United States and Canada, with investments in public securities, private equity, and real estate—including hospitality, retail, residential construction, multifamily, and office projects. Blue Diamond has also had successful exits in storage and industrial real estate.\nBefore Blue Diamond, Marc founded Phone Directories Company in 1971 and guided its growth into a nationally recognized enterprise. Under his leadership, PDC expanded to more than 700 employees, $75 million in annual revenues, and operations in 18 states and throughout Canada.\nAs Founder of the Bingham Family Clinic, Marc continues his lifelong mission of service by helping create a place where families can access compassionate, high-quality care, guided by the same values of innovation, integrity, and community that have shaped his career and philanthropy.",
   },
   {
     name: "Deborah Bingham",
     title: "Founder",
     image: "/images/debbie.webp",
-    bio: "",
+    bioLabel: "",
+    bio: "Deborah Bingham, along with her husband Marc Bingham, are the Founders of the Bingham Family Clinic. Deborah brings decades of leadership, service, and community engagement to advance compassionate healthcare.\nMrs. Bingham co-founded Blue Diamond Capital in 2007 and serves as President and Chair of the Marc C. and Deborah H. Bingham Foundation, a charitable organization funded through the past success of Phone Directories Company (PDC) and the current and future endeavors of Blue Diamond Capital.\nShe has served on the Board of Trustees at Utah Valley University and spent nine years on the Utah Valley University Foundation Board, including four years as Chair. During her tenure, she oversaw significant fundraising initiatives that doubled annual contributions, expanded donor engagement, and funded milestone projects.\nAt the Bingham Family Clinic, Deborah applies her lifelong dedication to service, leadership, and community building to ensure that families receive quality care and compassionate support.",
   },
   {
     name: "Gina Bingham",
