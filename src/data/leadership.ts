@@ -161,8 +161,8 @@ export const keyStaff: TeamMember[] = [
   {
     name: "Jonathon Gee",
     title: "Quality and Training Coordinator",
-    image: "",
-    bio: "",
-    roleExplanation: "Ensures clinical procedures are followed, training is effective, and continuous improvement practices are built into clinic operations.",
+    image: "/images/jonathon_gee.png",
+    bio: "The song \"Because I Have Been Given Much\" aptly describes why I volunteer here. I have been greatly blessed, and want to use those blessings to help others.",
+    roleExplanation: "Ensuring each volunteer is trained and provides the quality care that each patient deserves.",
   },
 ];

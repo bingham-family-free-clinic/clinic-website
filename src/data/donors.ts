@@ -32,5 +32,6 @@ export const donorRecognition = {
     "Randy & Jill Tolman Foundation",
     "Walmart Spark Good",
     "Steven W. Gibson",
+    "Brett Johnson",
   ],
 };
