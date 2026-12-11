@@ -88,8 +88,9 @@ export const members: TeamMember[] = [
   {
     name: "Abigail Dodge",
     title: "Public Outreach",
-    image: "",
-    bio: "",
+    image: "/images/abigail_dodge.png",
+    bio: "WHY: The care provided here changes lives, and to be the smallest bit a part of that is a privilege and an honor.",
+    roleExplanation: "Produced the clinic’s monthly newsletter and periodically connected with community partners to support public outreach.",
     isAlumni: true,
   },
 ];
