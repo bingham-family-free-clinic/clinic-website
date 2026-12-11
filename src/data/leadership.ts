@@ -24,13 +24,6 @@ export const boardMembers: TeamMember[] = [
     roleExplanation: "Provides strategic and clinical leadership for the clinic, including its operations, partnerships, and medical quality.",
   },
   {
-    name: "Sherilee Woodward",
-    title: "Executive Director",
-    image: "/images/sherilee.webp",
-    bio: "I am passionate about people and volunteering. The Bingham Family Clinic provides me with the privilege of serving others in a way that connects with my soul. I believe strong families are the foundation of strong communities.",
-    roleExplanation: "Leads the clinic’s strategy, operations, and growth to support sustainable, high-quality patient care.",
-  },
-  {
     name: "Marc Bingham",
     title: "Founder, Board Member",
     image: "/images/marc.webp",
@@ -41,12 +34,6 @@ export const boardMembers: TeamMember[] = [
     title: "Founder, Board Member",
     image: "/images/debbie.webp",
     bio: "",
-  },
-  {
-    name: "Michael Bingham",
-    title: "Founder",
-    image: "/images/michael.webp",
-    bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
   },
   {
     name: "Gina Bingham",
@@ -61,6 +48,22 @@ export const boardMembers: TeamMember[] = [
     bio: "Feeling greatly blessed in his life, Dr. Stacey is grateful for the opportunity to give back and serve others at the Bingham Family Clinic. He says this service has added meaning and joy to his life.",
     roleExplanation: "Oversees the clinic’s medical operations and supports providers in delivering safe, high-quality patient care.",
   },
+];
+
+export const clinicLeaders: TeamMember[] = [
+  {
+    name: "Sherilee Woodward",
+    title: "Executive Director",
+    image: "/images/sherilee.webp",
+    bio: "I am passionate about people and volunteering. The Bingham Family Clinic provides me with the privilege of serving others in a way that connects with my soul. I believe strong families are the foundation of strong communities.",
+    roleExplanation: "Leads the clinic’s strategy, operations, and growth to support sustainable, high-quality patient care.",
+  },
+  {
+    name: "Michael Bingham",
+    title: "Founder",
+    image: "/images/michael.webp",
+    bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
+  },
   {
     name: "Michael McKay, MAcc",
     title: "Treasurer",
@@ -74,9 +77,6 @@ export const boardMembers: TeamMember[] = [
     image: "/images/bonnie.webp",
     bio: "I care deeply about ensuring that families in our community have access to healthcare when they need it most. I serve with The Bingham Family Clinic because I believe in its mission of providing free, compassionate medical care to those who might otherwise go without.",
   },
-];
-
-export const clinicLeaders: TeamMember[] = [
   {
     name: "Bryant Marchant, M.D.",
     title: "Medical Director",
