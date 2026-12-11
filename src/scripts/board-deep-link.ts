@@ -2,7 +2,7 @@
  * board-deep-link
  * Shared by BoardGrid and AlumniGrid (imported from each component's
  * <script> block). When the URL hash matches a person's card anchor
- * (e.g. /about/leadership#joshua-kent), expands that card's <details>
+ * (e.g. /about/board#joshua-kent), expands that card's <details>
  * bio so duties/WHY text is already visible, then scrolls to it.
  * Self-guards so pages rendering both grids only bind once.
  */
