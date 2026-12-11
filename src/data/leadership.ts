@@ -37,7 +37,7 @@ export const boardMembers: TeamMember[] = [
   },
   {
     name: "Gina Bingham",
-    title: "Founder, Board Member, Assistant Lab Director",
+    title: "Founder, Board Member",
     image: "/images/gina.webp",
     bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
   },
@@ -47,6 +47,13 @@ export const boardMembers: TeamMember[] = [
     image: "/images/darrell_stacey.png",
     bio: "Feeling greatly blessed in his life, Dr. Stacey is grateful for the opportunity to give back and serve others at the Bingham Family Clinic. He says this service has added meaning and joy to his life.",
     roleExplanation: "Oversees the clinic’s medical operations and supports providers in delivering safe, high-quality patient care.",
+  },
+  {
+    name: "Michael McKay, MAcc",
+    title: "Treasurer",
+    image: "/images/mckay.webp",
+    bio: "I serve with The Bingham Family Clinic because it is dedicated to helping individuals and families in need of quality medical care. I can’t think of a better way to support our community’s health and well-being.",
+    roleExplanation: "Oversees financial stewardship to support the clinic’s mission and responsible use of its resources.",
   },
 ];
 
@@ -63,13 +70,6 @@ export const clinicLeaders: TeamMember[] = [
     title: "Founder",
     image: "/images/michael.webp",
     bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
-  },
-  {
-    name: "Michael McKay, MAcc",
-    title: "Treasurer",
-    image: "/images/mckay.webp",
-    bio: "I serve with The Bingham Family Clinic because it is dedicated to helping individuals and families in need of quality medical care. I can’t think of a better way to support our community’s health and well-being.",
-    roleExplanation: "Oversees financial stewardship to support the clinic’s mission and responsible use of its resources.",
   },
   {
     name: "Bonnie Jensen",
