@@ -78,7 +78,7 @@ export const boardMembers: TeamMember[] = [
 
 export const keyStaffHeading = "Clinic Key Staff";
 export const keyStaffDescription =
-  "Meet the staff who coordinate the clinic’s daily services and guide the volunteer teams who deliver care to our patients.";
+  "Meet the staff who manage the clinic’s day-to-day operations and lead the volunteer teams delivering care, coordinating people and services to keep the clinic running smoothly.";
 
 export const keyStaff: TeamMember[] = [
   {

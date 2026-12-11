@@ -63,7 +63,7 @@ export const aboutLinks = [
   {
     heading: "Clinic Key Staff",
     subheading:
-      "Meet the staff who coordinate daily clinic services and guide the volunteer teams who deliver care to our patients.",
+      "Meet the staff who manage daily operations and lead the volunteer teams delivering care to our patients.",
     ctaText: "Meet Clinic Key Staff",
     ctaHref: "/about/key-staff",
   },
