@@ -52,28 +52,12 @@ export const services = {
   ] as ServiceItem[],
 };
 
-export const board = {
-  heading: "Meet the Board of Directors",
-  subheading:
-    "Get to know the Board of Directors who guide Bingham Family Clinic's mission.",
-  ctaText: "Meet the Board of Directors",
-  ctaHref: "/about/board",
-};
-
 export const leadership = {
-  heading: "Meet Clinic Leadership",
+  heading: "Clinic Leadership",
   subheading:
-    "Get to know the Clinic Leadership team who guide Bingham Family Clinic's day-to-day operations.",
+    "Meet the board members and clinic leaders guiding Bingham Family Clinic.",
   ctaText: "Meet Clinic Leadership",
   ctaHref: "/about/leadership",
-};
-
-export const contributors = {
-  heading: "Meet Our Key Contributors",
-  subheading:
-    "Get to know the Key Contributors who help make Bingham Family Clinic's mission possible.",
-  ctaText: "Meet Our Key Contributors",
-  ctaHref: "/about/key-contributors",
 };
 
 export interface Value {

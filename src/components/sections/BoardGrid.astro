@@ -1,7 +1,7 @@
 ---
 import Section from "../ui/Section.astro";
 import BoardCard from "./BoardCard.astro";
-import type { BoardMember } from "../../data/board";
+import type { TeamMember } from "../../data/leadership";
 
 /**
  * BoardGrid
@@ -15,20 +15,22 @@ import type { BoardMember } from "../../data/board";
  */
 
 interface Props {
-  members: BoardMember[];
+  members: TeamMember[];
+  heading?: string;
   /** Label rendered above each card's bio paragraphs, e.g. "Why I serve". */
   bioLabel?: string;
 }
 
-const { members, bioLabel } = Astro.props;
-const membersWithPhoto = members.filter(
-  (member) => member.image && !member.image.toLowerCase().includes("placeholder")
+const { members, heading, bioLabel } = Astro.props;
+const visibleMembers = members.filter(
+  (member) => !member.image || !member.image.toLowerCase().includes("placeholder")
 );
 ---
 
 <Section>
+  {heading && <h2 class="board-grid__heading">{heading}</h2>}
   <div class="board-grid">
-    {[...membersWithPhoto].map((member) => (
+    {[...visibleMembers].map((member) => (
       <BoardCard member={member} bioLabel={bioLabel} />
     ))}
   </div>
@@ -49,6 +51,12 @@ const membersWithPhoto = members.filter(
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-lg);
     align-items: start;
+  }
+
+  .board-grid__heading {
+    margin: 0 0 var(--space-lg);
+    color: var(--color-primary);
+    text-align: center;
   }
 
   @media (max-width: 900px) {

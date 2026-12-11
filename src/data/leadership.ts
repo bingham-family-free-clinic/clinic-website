@@ -1,154 +1,106 @@
-/**
- * Content for the "Clinic Leadership" page (/about/leadership).
- * Structured the same way as data/board.ts: one roster array, rendered
- * as full profile cards (photo, title, collapsible bio).
- *
- * Everyone lives in the same `members` array. Set `isAlumni: true` on
- * a person to move them from the current roster (BoardGrid, at the
- * top of the page) into the Alumni section (AlumniGrid, at the
- * bottom) — that single flag is the only change needed. The Alumni
- * section disappears automatically on the page if nobody currently
- * has `isAlumni: true`.
- *
- * Each bio is this person's "why" statement — why they serve at the
- * clinic — written as separate paragraphs separated by newlines. It
- * renders under a "Why I serve" label on the card (see BoardCard's
- * `bioLabel` prop), so write it in the member's voice, not as a
- * third-person biography.
- *
- * `statusNote` is optional — a short disclosure shown on the closed card
- * (e.g. an alumni who still volunteers outside a leadership role).
- *
- * `roleExplanation` is optional — a short sentence or two on how this
- * person's role contributes to the clinic's mission. It renders inside
- * the card's collapsible bio, so it's only visible once expanded, not
- * on the closed card.
- */
+/** Content for the combined Clinic Leadership page. */
 
 export interface TeamMember {
   name: string;
-  title?: string;
-  /** Path under /images, e.g. "/images/bio1.webp". */
+  title: string;
+  /** Path under /images, or an empty string when no portrait is available. */
   image: string;
+  /** First-person service statement, when available. */
   bio: string;
-  /** Short sentence or two on how this role contributes to the mission. Shown only when the card is expanded. */
+  /** Brief summary of responsibilities, when available. */
   roleExplanation?: string;
-  /** Set true to list this person under "Alumni" instead of the current roster. */
-  isAlumni?: boolean;
-  /** Short disclosure shown on the card itself (visible without expanding), e.g. an alumni who still volunteers. */
-  statusNote?: string;
 }
 
-export const heading = "Bingham Family Clinic Leadership";
-export const alumniHeading = "Alumni";
+export const heading = "Clinic Leadership";
+export const boardHeading = "Board of Directors";
+export const clinicLeadersHeading = "Clinic Leadership Team";
 
-export const members: TeamMember[] = [
+export const boardMembers: TeamMember[] = [
   {
-    name: "Kirk Woodward, MD",
-    title: "CEO / CMO",
+    name: "Kirk Woodward, M.D.",
+    title: "CEO-CMO",
     image: "/images/kirk.webp",
-    bio: "WHY: I believe at the center of every primary care provider is the desire to care for people. Having the opportunity to provide a free clinic where our friends and neighbors can access care is really at the heart of primary cares values.",
-    roleExplanation: "Provides both the strategic and clinical leadership of the free clinic, overseeing its mission, operations, finances, partnerships, and medical quality",
-    // isAlumni: true,
+    bio: "I believe at the center of every primary care provider is the desire to care for people. Having the opportunity to provide a free clinic where our friends and neighbors can access care is really at the heart of primary care’s values.",
+    roleExplanation: "Provides strategic and clinical leadership for the clinic, including its operations, partnerships, and medical quality.",
   },
   {
     name: "Sherilee Woodward",
     title: "Executive Director",
     image: "/images/sherilee.webp",
-    bio: "WHY: I am passionate about people and volunteering. The Bingham Family Clinic provides me with the privilege of serving others in a way that connects with my soul. I believe strong families are the foundation of strong communities.",
-    roleExplanation: "Leads the free clinic's strategy, operations, and growth to ensure sustainable, high-quality patient care.",
+    bio: "I am passionate about people and volunteering. The Bingham Family Clinic provides me with the privilege of serving others in a way that connects with my soul. I believe strong families are the foundation of strong communities.",
+    roleExplanation: "Leads the clinic’s strategy, operations, and growth to support sustainable, high-quality patient care.",
   },
   {
-    name: "Darrell Stacey, MD",
-    title: "Medical Director",
+    name: "Marc Bingham",
+    title: "Founder, Board Member",
+    image: "/images/marc.webp",
+    bio: "",
+  },
+  {
+    name: "Deborah Bingham",
+    title: "Founder, Board Member",
+    image: "/images/debbie.webp",
+    bio: "",
+  },
+  {
+    name: "Michael Bingham",
+    title: "Founder",
+    image: "/images/michael.webp",
+    bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
+  },
+  {
+    name: "Gina Bingham",
+    title: "Founder, Board Member, Assistant Lab Director",
+    image: "/images/gina.webp",
+    bio: "I believe that we have been blessed in our life and in return we must be good stewards of what God has given us. I am grateful to be able to help others and believe that it is our responsibility to do so. One of the core elements of happiness in life is health. Health impacts the way a person lives, loves, and serves. As stewards, we want to provide a path for those without means to receive care in a dignified manner so that they can enjoy the fruits of what life has to offer.",
+  },
+  {
+    name: "Darrell Stacey, M.D.",
+    title: "Board Member, Medical Director",
     image: "/images/darrell_stacey.png",
-    bio: "WHY: Feeling like he’s greatly blessed in his life, Doctor Stacey is overjoyed to be able to give back and try to bless the lives of other people by serving at the Bingham Family Clinic. Loretta is the first to say that having this opportunity to serve has added meaning and joy to his life.",
-    roleExplanation: "Oversees the clinic's medical operations, ensuring safe, high-quality patient care and supporting providers in clinical decision-making.",
-    // isAlumni: true,
+    bio: "Feeling greatly blessed in his life, Dr. Stacey is grateful for the opportunity to give back and serve others at the Bingham Family Clinic. He says this service has added meaning and joy to his life.",
+    roleExplanation: "Oversees the clinic’s medical operations and supports providers in delivering safe, high-quality patient care.",
   },
   {
-    name: "Bryant Marchant, MD",
+    name: "Michael McKay, MAcc",
+    title: "Treasurer",
+    image: "/images/mckay.webp",
+    bio: "I serve with The Bingham Family Clinic because it is dedicated to helping individuals and families in need of quality medical care. I can’t think of a better way to support our community’s health and well-being.",
+    roleExplanation: "Oversees financial stewardship to support the clinic’s mission and responsible use of its resources.",
+  },
+  {
+    name: "Bonnie Jensen",
+    title: "Secretary",
+    image: "/images/bonnie.webp",
+    bio: "I care deeply about ensuring that families in our community have access to healthcare when they need it most. I serve with The Bingham Family Clinic because I believe in its mission of providing free, compassionate medical care to those who might otherwise go without.",
+  },
+];
+
+export const clinicLeaders: TeamMember[] = [
+  {
+    name: "Bryant Marchant, M.D.",
     title: "Medical Director",
     image: "/images/marchant.webp",
-    bio: "WHY: After a career spent caring for soldiers, families, and patients from many walks of life, he hopes to bring his experience and genuine love for people to the Bingham Family Clinic. He sees the BFC as a wonderful opportunity to continue doing the things he loves most about medicine—caring for people, teaching students, and giving back.  His goal is to treat each person he meets as though they are the reason he is volunteering that day.",
-    roleExplanation: "Oversees the clinic's medical operations, ensuring safe, high-quality patient care and supporting providers in clinical decision-making.",
-    // isAlumni: true,
+    bio: "After a career spent caring for soldiers, families, and patients from many walks of life, I hope to bring my experience and genuine love for people to the Bingham Family Clinic. The clinic is a wonderful opportunity to continue caring for people, teaching students, and giving back.",
+    roleExplanation: "Oversees clinical operations and supports providers in clinical decision-making.",
   },
   {
     name: "Aubrey Taylor Munk, PA-C",
     title: "Clinic Director",
     image: "/images/aubrey_monk.webp",
-    bio: "I have always felt a pull to be involved in caring for others. I think if everyone spent more of their time in the service of others, the world would be a much better place. I also strongly believe everyone deserves access to compassionate, quality healthcare,regardless of their circumstances. BFC gives me the opportunity to build meaningful relationships with patients, support their health, and help make a positive difference in my own community.",
-    roleExplanation: "Leads the clinic's day-to-day operations and clinical programs, ensuring effective, high-quality patient care.",
-    // isAlumni: true,
+    bio: "I believe everyone deserves access to compassionate, quality healthcare, regardless of their circumstances. BFC gives me the opportunity to build meaningful relationships with patients, support their health, and make a positive difference in my community.",
+    roleExplanation: "Leads day-to-day clinic operations and clinical programs to support effective, high-quality patient care.",
   },
   {
-    name: "Kristen Skinner, MLS",
-    title: "Lab Director",
-    image: "/images/kristen_skinner.webp",
-    bio: "WHY: I strongly believe that quality, reliable healthcare should be available to anyone who needs it. Having worked as a medical laboratory scientist in hospital, educational, and clinic settings I’ve seen firsthand how important lab values are in making healthcare decisions. Because of this two of my passions are medical laboratory science and healthcare education. At the Bingham Family Clinic I can extend that passion into something that brings value to the community around me.",
-    roleExplanation: "Oversees the clinic's laboratory operations, ensuring accurate, timely, and compliant testing while maintaining high standards of quality and patient safety.",
-    // isAlumni: true,
-  },
-  {
-    name: "Kayla Crapo",
-    title: "Administrative Assistant",
-    image: "/images/kayla_crapo.webp",
-    bio: "WHY: I began here as a service missionary, painting walls and building shelves, but along the way, I fell in love with the mission of the clinic. I’ve had the opportunity to grow alongside the clinic, learning new skills, taking on new challenges, and seeing firsthand the difference this work makes. Being part of something that continues to grow and provide such meaningful care and support to our community has been incredibly rewarding. I’m grateful to keep learning, growing, and contributing to a mission that truly makes a difference in the lives of others.",
-    roleExplanation: "Supports the Executive Director by coordinating administrative operations, communications, scheduling, and organizational priorities to keep the clinic running efficiently.",
-    // isAlumni: true,
-  },
-  {
-    name: "Elise Dowdle",
-    title: "Volunteer Coordinator",
-    image: "/images/elise_dowdle.webp",
-    bio: "WHY: I have always loved the healthcare field because of its ability to lift people up and change lives. Small acts of service can make someone feel cared for, supported, and valued. Every small thing we do in the clinic makes a real impact on both our patients and our volunteers. Through serving here, I have seen the growth of others as well as my own. I feel so grateful to be a part of the good work being done here at the clinic and to experience the joy that comes from it.",
-    roleExplanation: "Oversees volunteer recruitment, onboarding, records, and personnel processes to support an effective and engaged workforce.",
-    // isAlumni: true,
-  },
-  {
-    name: "Joshua Kent",
-    title: "Systems Coordinator",
-    image: "/images/joshua_kent.webp",
-    bio: "WHY: This is a valuable opportunity to give back to my hometown. I've seen first hand the difference the clinic has made in many lives—patients, volunteers, and mine. I'm invested in the mission, because I want to expand these opportunities for others.",
-    roleExplanation: "Oversaw the clinic's technology, information systems, data, and other operational support functions to improve efficiency and organizational effectiveness.",
-    statusNote: "Joshua no longer serves in a leadership role but continues to volunteer with the clinic.",
-    isAlumni: true,
-  },
-  {
-    name: "Clark Rowley",
-    title: "Communications Coordinator",
-    image: "/images/clark_rowley.png",
-    bio: "",
-    roleExplanation: "Manages the clinic's communications, including public relations, social media, and community outreach to ensure consistent and effective information dissemination.",
-    // isAlumni: true,
-  },
-  {
-    name: "Joseph Tremblay",
-    title: "Facilities Coordinator",
-    image: "/images/joseph_tremblay.webp",
-    bio: "WHY: I am passionate about serving and helping people in the community. I enjoy using my skills and talents to help and serve others.",
-    roleExplanation: "Oversees the clinic's facilities, equipment, and maintenance to ensure a safe, functional, and welcoming environment.",
-    // isAlumni: true,
-  },
-  {
-    name: "Jacob Stuart",
-    title: "Systems Coordinator",
-    image: "/images/jake.png",
-    bio: "WHY: I love healthcare and serving people in our community who need it most. At the Bingham Family Clinic, I get to work alongside dedicated leaders and volunteers aligned under a meaningful mission. I hope to solve the behind-the-scenes challenges that can get in the way of care, so our physicians and volunteers can focus on serving patients. It’s rewarding to use and learn skills to help the clinic provide valuable care.",
-    roleExplanation: "Oversaw the clinic's technology, information systems, data, and other operational support functions to improve efficiency and organizational effectiveness.",
-    // isAlumni: true,
-  },
-  {
-    name: "Bonnie Jensen",
-    image: "/images/bonnie.webp",
-    title: "",
+    name: "Bruce Woolley, Pharm.D.",
+    title: "Pharmacy Director",
+    image: "",
     bio: "",
   },
   {
-    name: "Michael Bingham",
-    image: "/images/michael.webp",
-    title: "",
+    name: "Dix Densley, DDS",
+    title: "Dental Director",
+    image: "",
     bio: "",
   },
 ];

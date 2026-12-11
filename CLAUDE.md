@@ -10,8 +10,8 @@ is deployed on Vercel and uses Astro's static output by default.
 
 **Status:** All 12 pages are built and every nav link is live — no
 placeholder routes remain:
-`/` (home), `/about/`, `/about/board`, `/about/leadership`,
-`/about/key-contributors`, `/classes/`, `/appointments/`, `/donate/`,
+`/` (home), `/about/`, `/about/leadership` (combined roster),
+`/classes/`, `/appointments/`, `/donate/`,
 `/donate/wire-transfer`, `/volunteer/`, `/volunteer/apply`,
 `/volunteer/provider-apply`.
 

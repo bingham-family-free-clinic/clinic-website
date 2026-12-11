@@ -8,7 +8,7 @@ import ServicesOverview from "../../components/sections/ServicesOverview.astro";
 import Values from "../../components/sections/Values.astro";
 
 import { siteName, siteDescription, logo, flat_logo, navItems } from "../../config/site";
-import { hero, services, board, leadership, contributors, values } from "../../data/about";
+import { hero, services, leadership, values } from "../../data/about";
 ---
 
 <BaseLayout
@@ -32,7 +32,7 @@ import { hero, services, board, leadership, contributors, values } from "../../d
 
   <ServicesOverview heading={services.heading} items={services.items} />
 
-  <AboutLinksGrid items={[board, leadership, contributors]} />
+  <AboutLinksGrid items={[leadership]} />
 
   <Values heading={values.heading} items={values.items} />
 
