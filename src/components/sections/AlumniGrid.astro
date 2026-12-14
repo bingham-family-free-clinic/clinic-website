@@ -40,21 +40,22 @@ interface Props {
   members: AlumniProfile[];
   /** Label rendered above each card's bio paragraphs, e.g. "Why I serve". */
   bioLabel?: string;
+  showRoleExplanation?: boolean;
 }
 
-const { heading, members, bioLabel } = Astro.props;
-const membersWithPhoto = members.filter(
-  (member) => member.image && !member.image.toLowerCase().includes("placeholder")
+const { heading, members, bioLabel, showRoleExplanation = true } = Astro.props;
+const visibleMembers = members.filter(
+  (member) => !member.image || !member.image.toLowerCase().includes("placeholder")
 );
 ---
 
-{membersWithPhoto.length > 0 && (
+{visibleMembers.length > 0 && (
   <Section background="primary">
     <details class="alumni-grid__details">
       <summary class="alumni-grid__heading">{heading}</summary>
       <div class="alumni-grid">
-        {[...membersWithPhoto].reverse().map((member) => (
-          <BoardCard member={member} bioLabel={bioLabel} />
+        {[...visibleMembers].reverse().map((member) => (
+          <BoardCard member={member} bioLabel={bioLabel} showRoleExplanation={showRoleExplanation} />
         ))}
       </div>
     </details>

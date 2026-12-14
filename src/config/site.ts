@@ -43,10 +43,9 @@ export const navItems: NavItem[] = [
     label: "About",
     href: "/about",
     children: [
-      { label: "About the Clinic", href: "/about" },
-      { label: "Leadership Team", href: "/about/leadership" },
-      { label: "Board of Directors", href: "/about/board" },
-      { label: "Key Contributors", href: "/about/key-contributors" },
+      { label: "About", href: "/about" },
+      { label: "Clinic Leadership", href: "/about/board" },
+      { label: "Clinic Key Staff", href: "/about/key-staff" },
     ],
   },
   { label: "Classes", href: "/classes" },
