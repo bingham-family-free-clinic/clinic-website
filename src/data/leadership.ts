@@ -1,4 +1,4 @@
-/** People featured on the Board and Clinic Key Staff pages. */
+/** People featured on the Clinic Leadership and Clinic Key Staff pages. */
 
 export interface TeamMember {
   name: string;
@@ -11,7 +11,7 @@ export interface TeamMember {
   roleExplanation?: string;
 }
 
-export const boardHeading = "Board";
+export const boardHeading = "Clinic Leadership";
 export const boardDescription =
   "Meet the people who provide steady oversight, set long-term priorities, and protect Bingham Family Clinic’s commitment to accessible, compassionate care.";
 

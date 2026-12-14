@@ -54,10 +54,10 @@ export const services = {
 
 export const aboutLinks = [
   {
-    heading: "Board",
+    heading: "Clinic Leadership",
     subheading:
       "Meet the people who provide steady oversight, set long-term priorities, and protect the clinic’s commitment to accessible, compassionate care.",
-    ctaText: "Meet the Board",
+    ctaText: "Meet Clinic Leadership",
     ctaHref: "/about/board",
   },
   {
