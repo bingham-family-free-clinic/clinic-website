@@ -64,16 +64,20 @@ export const photos: VolunteerPhoto[] = [
   { src: "/images/volunteer3.webp", alt: "Volunteers serving at Bingham Family Clinic" },
 ];
 
+import { applicationClosedMessage, generalVolunteerApplicationOpen } from "../config/applications";
+
 export const apply = {
   heading: "Ready to Apply?",
   subheading: "Choose the path that fits you.",
   options: [
     {
       title: "Volunteer",
-      description:
-        "We are currently accepting applications for volunteers. Whether you have a healthcare background or simply want to make a difference, we encourage you to apply.",
-      ctaText: "Volunteer Application",
+      description: generalVolunteerApplicationOpen
+        ? "We are currently accepting applications for volunteers. Whether you have a healthcare background or simply want to make a difference, we encourage you to apply."
+        : applicationClosedMessage,
+      ctaText: generalVolunteerApplicationOpen ? "Volunteer Application" : applicationClosedMessage,
       ctaHref: "/volunteer/apply",
+      closed: !generalVolunteerApplicationOpen,
     },
     {
       title: "Provider",

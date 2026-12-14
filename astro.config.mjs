@@ -8,5 +8,10 @@ export default defineConfig({
 
   output: "static",
 
+  redirects: {
+    "/about/leadership": "/about/board",
+    "/about/key-contributors": "/about/key-staff",
+  },
+
   integrations: [sitemap()],
 });

@@ -15,6 +15,7 @@ interface ApplyOption {
   description: string;
   ctaText: string;
   ctaHref: string;
+  closed?: boolean;
 }
 
 interface Props {
@@ -41,11 +42,9 @@ const { heading, subheading, options, id = "apply" } = Astro.props;
             <h3>{option.title}</h3>
             <p class="apply__description">{option.description}</p>
 
-            <Button
-              text={option.ctaText}
-              href={option.ctaHref}
-              variant="primary"
-            />
+            {!option.closed && (
+              <Button text={option.ctaText} href={option.ctaHref} variant="primary" />
+            )}
           </div>
         </Card>
       ))
