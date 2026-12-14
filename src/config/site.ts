@@ -57,7 +57,7 @@ export const navItems: NavItem[] = [
     children: [
       { label: "Volunteer", href: "/volunteer" },
       { label: "Volunteer Roles", href: "/volunteer/roles" },
-      { label: "Apply to Volunteer", href: "/volunteer" },
+      { label: "Apply to Volunteer", href: "/volunteer/apply" },
       { label: "Provider Application", href: "/volunteer/provider-apply" },
     ],
   },
