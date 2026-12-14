@@ -77,6 +77,7 @@ export const apply = {
         : applicationClosedMessage,
       ctaText: generalVolunteerApplicationOpen ? "Volunteer Application" : applicationClosedMessage,
       ctaHref: "/volunteer/apply",
+      closed: !generalVolunteerApplicationOpen,
     },
     {
       title: "Provider",
