@@ -7,6 +7,8 @@ import BoardGrid from "../../components/sections/BoardGrid.astro";
 
 import { siteName, flat_logo, navItems } from "../../config/site";
 import { keyStaffHeading, keyStaffDescription, keyStaff } from "../../data/leadership";
+
+const picturedKeyStaff = keyStaff.filter((member) => member.image.trim().length > 0);
 ---
 
 <BaseLayout title="Clinic Key Staff" description={keyStaffDescription} siteName={siteName}>
@@ -18,7 +20,7 @@ import { keyStaffHeading, keyStaffDescription, keyStaff } from "../../data/leade
 
   <PageBanner heading={keyStaffHeading} />
   <p class="page-intro">{keyStaffDescription}</p>
-  <BoardGrid members={keyStaff} bioLabel="Why I serve" />
+  <BoardGrid members={picturedKeyStaff} bioLabel="Why I serve" />
 
   <Footer navItems={navItems} slot="footer" />
 </BaseLayout>
