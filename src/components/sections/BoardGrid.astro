@@ -19,9 +19,10 @@ interface Props {
   heading?: string;
   /** Label rendered above each card's bio paragraphs, e.g. "Why I serve". */
   bioLabel?: string;
+  showRoleExplanation?: boolean;
 }
 
-const { members, heading, bioLabel } = Astro.props;
+const { members, heading, bioLabel, showRoleExplanation = true } = Astro.props;
 const visibleMembers = members.filter(
   (member) => !member.image || !member.image.toLowerCase().includes("placeholder")
 );
@@ -31,7 +32,7 @@ const visibleMembers = members.filter(
   {heading && <h2 class="board-grid__heading">{heading}</h2>}
   <div class="board-grid">
     {[...visibleMembers].map((member) => (
-      <BoardCard member={member} bioLabel={bioLabel} />
+      <BoardCard member={member} bioLabel={bioLabel} showRoleExplanation={showRoleExplanation} />
     ))}
   </div>
 </Section>

@@ -50,12 +50,14 @@ interface Props {
   member: Member;
   /** Label rendered above the bio paragraphs, e.g. "Why I serve". Omitted for plain bios. */
   bioLabel?: string;
+  /** Hide the role support block on pages that use plain bios. */
+  showRoleExplanation?: boolean;
 }
 
-const { member, bioLabel } = Astro.props;
+const { member, bioLabel, showRoleExplanation = true } = Astro.props;
 const slug = slugifyName(member.name);
 const paragraphs = member.bio.split("\n").filter(Boolean);
-const hasExpandableContent = Boolean(member.roleExplanation || paragraphs.length);
+const hasExpandableContent = Boolean((showRoleExplanation && member.roleExplanation) || paragraphs.length);
 const resolvedBioLabel = member.bioLabel ?? bioLabel;
 ---
 
@@ -88,7 +90,7 @@ const resolvedBioLabel = member.bioLabel ?? bioLabel;
       </summary>
 
       <div class="board-card__bio" itemprop="description">
-        {member.roleExplanation && (
+        {showRoleExplanation && member.roleExplanation && (
           <div class="board-card__role">
             <p class="board-card__role-label">How this role supports the clinic</p>
             <p class="board-card__role-text">{member.roleExplanation}</p>

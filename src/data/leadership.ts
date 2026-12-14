@@ -166,3 +166,23 @@ export const keyStaff: TeamMember[] = [
     roleExplanation: "Ensuring each volunteer is trained and provides the quality care that each patient deserves.",
   },
 ];
+
+/** Former key staff displayed in the alumni section of the Key Staff page. */
+export const keyStaffAlumni: TeamMember[] = [
+  {
+    name: "Joshua Kent",
+    title: "Systems Coordinator",
+    image: "/images/joshua_kent.webp",
+    bio: "WHY: This is a valuable opportunity to give back to my hometown. I've seen first hand the difference the clinic has made in many lives—patients, volunteers, and mine. I'm invested in the mission, because I want to expand these opportunities for others.",
+    roleExplanation: "Oversees the clinic's technology, information systems, data, and other operational support functions to improve efficiency and organizational effectiveness.",
+    statusNote: "* Still serving at the clinic",
+  },
+  {
+    name: "Josiah Lee",
+    title: "Patient Navigator Coordinator",
+    image: "/images/josiah_lee.webp",
+    bio: "WHY: I love seeing peoples faces light up once they find out they can finally get the care they need or when you speak to them in their native language. Connecting with patients through their unique cultures is something I’m grateful I can do at the Bingham Family Clinic. While our time may not be much, it really makes a difference in our patients lives. Our mission is to serve our fellow man, and I’m here for it.",
+    roleExplanation: "Trains and supports patient navigator volunteers through onboarding, competency assessments, interviews, and quality standards for ethical, effective interpretation.",
+    statusNote: "* Still serving at the clinic",
+  },
+];

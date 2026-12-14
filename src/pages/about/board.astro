@@ -40,7 +40,7 @@ const peopleJsonLd = {
   <PageBanner heading={boardHeading} />
   <p class="page-intro">{boardDescription}</p>
   <script type="application/ld+json" set:html={JSON.stringify(peopleJsonLd)} />
-  <BoardGrid members={boardMembers} bioLabel="Why I serve" />
+  <BoardGrid members={boardMembers} bioLabel="Why I serve" showRoleExplanation={false} />
 
   <Footer navItems={navItems} slot="footer" />
 </BaseLayout>

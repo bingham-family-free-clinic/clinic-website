@@ -4,9 +4,10 @@ import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
 import PageBanner from "../../components/sections/PageBanner.astro";
 import BoardGrid from "../../components/sections/BoardGrid.astro";
+import AlumniGrid from "../../components/sections/AlumniGrid.astro";
 
 import { siteName, flat_logo, navItems } from "../../config/site";
-import { keyStaffHeading, keyStaffDescription, keyStaff } from "../../data/leadership";
+import { keyStaffHeading, keyStaffDescription, keyStaff, keyStaffAlumni } from "../../data/leadership";
 
 const picturedKeyStaff = keyStaff.filter((member) => member.image.trim().length > 0);
 ---
@@ -21,6 +22,7 @@ const picturedKeyStaff = keyStaff.filter((member) => member.image.trim().length 
   <PageBanner heading={keyStaffHeading} />
   <p class="page-intro">{keyStaffDescription}</p>
   <BoardGrid members={picturedKeyStaff} bioLabel="Why I serve" />
+  <AlumniGrid heading="Alumni" members={keyStaffAlumni} bioLabel="Why I serve" />
 
   <Footer navItems={navItems} slot="footer" />
 </BaseLayout>
