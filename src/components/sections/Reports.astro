@@ -1,0 +1,50 @@
+---
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import Section from "../ui/Section.astro";
+
+const reportsDirectory = join(process.cwd(), "public", "annual_reports");
+const reports = readdirSync(reportsDirectory)
+  .filter((file) => file.toLowerCase().endsWith(".pdf"))
+  .sort((a, b) => b.localeCompare(a))
+  .map((file) => ({
+    title: file.replace(/\.pdf$/i, "").replace(/^Public_/, "").replaceAll("_", " "),
+    href: `/annual_reports/${encodeURIComponent(file)}`,
+  }));
+---
+
+<Section background="primary" narrow>
+  <div class="reports">
+    <h2>Reports</h2>
+    <ul class="reports__list">
+      {reports.map((report) => (
+        <li>
+          <a class="reports__link" href={report.href} target="_blank" rel="noopener">
+            <span>{report.title}</span>
+            <span class="reports__action">View PDF <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .reports h2 { margin: 0 0 var(--space-lg); }
+  .reports__list { display: grid; gap: var(--space-sm); }
+  .reports__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .reports__link:hover, .reports__link:focus-visible { background: var(--color-primary-dark); }
+  .reports__action { font-size: var(--font-size-small); white-space: nowrap; }
+  @media (max-width: 480px) {
+    .reports__link { align-items: flex-start; flex-direction: column; gap: var(--space-xs); }
+  }
+</style>
