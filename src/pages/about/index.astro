@@ -5,10 +5,10 @@ import Footer from "../../components/layout/Footer.astro";
 import Hero from "../../components/sections/Hero.astro";
 import AboutLinksGrid from "../../components/sections/AboutLinksGrid.astro";
 import ServicesOverview from "../../components/sections/ServicesOverview.astro";
-import Values from "../../components/sections/Values.astro";
+import Reports from "../../components/sections/Reports.astro";
 
 import { siteName, siteDescription, logo, flat_logo, navItems } from "../../config/site";
-import { hero, services, aboutLinks, values } from "../../data/about";
+import { hero, services, aboutLinks } from "../../data/about";
 ---
 
 <BaseLayout
@@ -34,7 +34,7 @@ import { hero, services, aboutLinks, values } from "../../data/about";
 
   <AboutLinksGrid items={aboutLinks} />
 
-  <Values heading={values.heading} items={values.items} />
+  <Reports />
 
   <Footer navItems={navItems} slot="footer" />
 </BaseLayout>
